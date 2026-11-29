@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>CompLet</title>
+        <link type="text/css" rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="main">
+            <div class="topbar">
+                <span>Безкоштовна доставка від 2000 грн</span>
+                <span>Гарантія 1 рік</span>
+                <span>Телефон: +380952172112</span>
+            </div>
+
+            <div class="header">
+                <a class="logo" href="index.html">Comp<span>Let</span></a>
+                <div class="user" id="user">
+                    <a class="bttn-light" href="login.html">Увійти</a>
+                    <a class="bttn" href="registration.html">Реєстрація</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <ul id="nav">
+                    <li>
+                        <a href="index.html">Головна</a>
+                    </li>
+                    <li>
+                        <a href="login.html" title="Каталог доступний після авторизації">Категорії</a>
+                        <ul>
+                            <li><a href="login.html">Відеокарти</a></li>
+                            <li><a href="login.html">Процесори</a></li>
+                            <li><a href="login.html">Накопичувачі SSD</a></li>
+                            <li><a href="login.html">Материнські плати</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="about.html">Про нас</a>
+                    </li>
+                    <li>
+                        <a href="partnership.html" class="active">Партнерство</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <h1>Партнерство</h1>
+                <p class="info">Ми запрошуємо до співпраці виробників, постачальників та дистриб'юторів комп'ютерного обладнання</p>
+                <h2>Як стати партнером</h2>
+                <ol class="steps">
+                    <li>Заповніть заявку нижче</li>
+                    <li>Ми зв'яжемося з вами протягом трьох робочих днів</li>
+                    <li>Узгоджуємо умови й додаємо товари до каталогу</li>
+                </ol>
+
+                <h2>Наші партнери</h2>
+                <table class="partners">
+                    <tr class="headlines">
+                        <td>Бренд</td>
+                        <td>Тип співпраці</td>
+                        <td>Рік початку співпраці</td>
+                    </tr>
+                    <tr>
+                        <td>ASUS</td>
+                        <td>Офіційний постачальник</td>
+                        <td>2020</td>
+                    </tr>
+                    <tr class="lines">
+                        <td>Intel</td>
+                        <td>Дистриб'ютор</td>
+                        <td>2023</td>
+                    </tr>
+                    <tr>
+                        <td>Palit</td>
+                        <td>Постачальник відеокарт</td>
+                        <td>2022</td>
+                    </tr>
+                    <tr class="lines">
+                        <td>AMD</td>
+                        <td>Дистриб'ютор</td>
+                        <td>2022</td>
+                    </tr>
+                    <tr>
+                        <td>MSI</td>
+                        <td>Дистриб'ютор</td>
+                        <td>2024</td>
+                    </tr>
+                </table>
+
+                <div class="partner-title">
+                    <h2>Станьте частиною нашої партнерської мережі</h2>
+                </div>
+                <div class="forms">
+                    <div class="partner-photo">
+                        <img src="images/partner.jpg" alt="Партнерство"/>
+                    </div>
+                    <form name="partner" onsubmit="return validate3()" novalidate>
+                        <table>
+                            <tr>
+                                <td><h3>Заява на співпрацю</h3></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="company">Назва компанії:</label>
+                                    <input type="text" id="company" name="company" maxlength="30"/>
+                                    <span class="error" id="companyErr"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="partnName">Контактна особа:</label>
+                                    <input type="text" id="partnName" name="name" maxlength="30"/>
+                                    <span class="error" id="partnNameErr"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="partnEmail">Пошта:</label>
+                                    <input type="email" id="partnEmail" placeholder="company@gmail.com" name="email"/>
+                                    <span class="error" id="partnEmailErr"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="partnPhone">Номер телефону:</label>
+                                    <input type="phone" id="partnPhone" placeholder="+380*********" name="phone"/>
+                                    <span class="error" id="partnPhoneErr"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="partnType">Тип співпраці:</label>
+                                    <select id="partnType" name="type">
+                                        <option value="">-----</option>
+                                        <option>Постачальник</option>
+                                        <option>Дистриб'ютор</option>
+                                        <option>Рекламний партнер</option>
+                                    </select>
+                                    <span class="error" id="partnTypeErr"></span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label for="partnMessage">Повідомлення:</label>
+                                    <textarea id="partnMessage" name="message" rows="4"></textarea>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="buttons">
+                                    <button class="bttn" type="submit">Надіслати заявку</button>
+                                    <button class="bttn-light" type="reset">Скасувати</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div>
+                    <h4>CompLet</h4>
+                    <p>Електронний каталог комп'ютерного обладнання: відеокарти, процесори та інші комплектуючі</p>
+                </div>
+                <div>
+                    <h4>Сайт</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="partnership.html">Партнерство</a></li>
+                        <li><a href="login.html">Авторизація</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li><a href="login.html">Відеокарти</a></li>
+                        <li><a href="login.html">Процесори</a></li>
+                        <li><a href="login.html">Накопичувачі SSD</a></li>
+                        <li><a href="login.html">Материнські плати</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакти</h4>
+                    <p>м. Суми, вул. Харківська, 1<br/>comp.letinfo@gmail.com<br/>Пн-Пт: 9:00-18:00</p>
+                </div>
+
+                <div class="copyright">
+                    Навчальний проект студентки СумДУ, група ІТ-41/1<br/>© 2026 Snahovska
+                </div>
+            </div>
+        </div>
+        <script src="validation.js"></script>
+    </body>
+</html>

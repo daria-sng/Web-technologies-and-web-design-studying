@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>CompLet</title>
+        <link type="text/css" rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="main">
+            <div class="topbar">
+                <span>Безкоштовна доставка від 2000 грн</span>
+                <span>Гарантія 1 рік</span>
+                <span>Телефон: +380952172112</span>
+            </div>
+
+            <div class="header">
+                <a class="logo" href="catalog.html">Comp<span>Let</span></a>
+                <form class="search">
+                    <input type="text" name="productName" placeholder="Пошук за назвою товару"/>
+                    <button class="bttn" type="submit">Знайти</button>
+                </form>
+
+                <div class="user">
+                    <span>Користувач</span>
+                    <a class="bttn" href="index.html">Вийти</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <ul id="nav">
+                    <li>
+                        <a href="catalog.html" class="active">Каталог</a>
+                        <ul>
+                            <li><a href="catalog.html">Усе обладнання</a></li>
+                            <li><a href="catalog.html?category=videoCard">Відеокарти</a></li>
+                            <li><a href="catalog.html?category=processor">Процесори</a></li>
+                            <li><a href="catalog.html?category=ssd">Накопичувачі SSD</a></li>
+                            <li><a href="catalog.html?category=motherboard">Материнські плати</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="about_user.html">Про нас</a>
+                    </li>
+                    <li>
+                        <a href="partnership_user.html">Партнерство</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content" id="productPage">
+                <div class="product">
+                    <div class="product-photo">
+                        <span class="sales" id="productSales"></span>
+                        <img src="" alt="" id="productImage"/>
+                    </div>
+
+                    <div class="product-info">
+                        <h1 id="productName"></h1>
+                        <p class="code">
+                            Код товару: 
+                            <span id="productId"></span>
+                        </p>
+                        <p>
+                            Артикул виробника: 
+                            <span id="productArticle"></span>
+                        </p>
+                        <div class="product-buy">
+                            <p class="price" id="productPrice"></p>
+                            <p id="productStatus"></p>
+                            <a class="bttn" href="catalog.html">Назад до каталогу</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-details">
+                    <div class="product-specif">
+                        <h2 class="specifics-title">Характеристики</h2>
+                        <table class="specifics" id="productSpecif">
+                            <tr class="headlines">
+                                <td>Параметр</td>
+                                <td>Значення</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="product-description">
+                        <h2>Опис товару</h2>
+                        <p id="productDescription"></p>
+                    </div>
+                </div>
+
+                <h2 class="similar-title">Схожі товари</h2>
+                <div class="similar" id="similarProduct"></div>
+            </div>
+
+            <div class="footer">
+                <div>
+                    <h4>CompLet</h4>
+                    <p>Електронний каталог комп'ютерного обладнання: відеокарти, процесори та інші комплектуючі</p>
+                </div>
+                <div>
+                    <h4>Сайт</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about_user.html">Про нас</a></li>
+                        <li><a href="partnership_user.html">Партнерство</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li><a href="catalog.html">Усе обладнання</a></li>
+                        <li><a href="catalog.html?category=videoCard">Відеокарти</a></li>
+                        <li><a href="catalog.html?category=processor">Процесори</a></li>
+                        <li><a href="catalog.html?category=ssd">Накопичувачі SSD</a></li>
+                        <li><a href="catalog.html?category=motherboard">Материнські плати</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакти</h4>
+                    <p>м. Суми, вул. Харківська, 1<br/>comp.letinfo@gmail.com<br/>Пн-Пт: 9:00-18:00</p>
+                </div>
+
+                <div class="copyright">
+                    Навчальний проект студентки СумДУ, група ІТ-41/1<br/>© 2026 Snahovska
+                </div>
+            </div>
+        </div>
+        <script src="store.js"></script>
+        <script>
+            const id = location.search.split("=")[1];
+            const product = data.find(item => item.id == id);
+
+            if(product){
+                document.getElementById("productImage").src = product.image;
+                document.getElementById("productImage").alt = product.name;
+                document.getElementById("productSales").textContent = product.discount > 0 ? `-${product.discount}%` : "";
+                document.getElementById("productName").textContent = product.name;
+                document.getElementById("productPrice").textContent = `${product.price} ₴`;
+                document.getElementById("productStatus").textContent = product.amount > 0 ? `В наявності: ${product.amount} шт.` : "Немає в наявності";
+                document.getElementById("productId").textContent = product.id;
+                
+                const details = productDetails.find(item => item.id == product.id);
+                document.getElementById("productArticle").textContent = details.article;
+                document.getElementById("productDescription").textContent = details.description;
+
+                let rows ="";
+                for(let i = 0; i < details.characteristics.length; i+=1){
+                    rows += `<tr><td>${details.characteristics[i].parameter}</td><td>${details.characteristics[i].value}</td></tr>`;
+                }
+                document.getElementById("productSpecif").innerHTML += rows;
+
+                const similar = data.filter(item => item.category == product.category && item.id != product.id);
+                for(let i = 0; i <similar.length; i+=1){
+                    document.getElementById("similarProduct").innerHTML += `<div class="card"> <a href="product.html?id=${similar[i].id}"><img src="${similar[i].image}" alt="${similar[i].name}"/></a> <h3><a href="product.html?id=${similar[i].id}">${similar[i].name}</a> </h3> <p class="price">${similar[i].price} ₴</p></div>`;
+                };
+            }
+            else{
+                document.getElementById("productPage").innerHTML = `<h1>Товар не знайдено</h1><p>Поверніться до каталогу та виберіть товар ще раз</p><a class="bttn" href="catalog.html">До каталогу</a>`;
+            }
+        </script>
+    </body>
+</html>
