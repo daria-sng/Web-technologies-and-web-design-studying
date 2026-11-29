@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>CompLet</title>
+        <link type="text/css" rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="main">
+            <div class="topbar">
+                <span>Безкоштовна доставка від 2000 грн</span>
+                <span>Гарантія 1 рік</span>
+                <span>Телефон: +380952172112</span>
+            </div>
+
+            <div class="header">
+                <a class="logo" href="index.html">Comp<span>Let</span></a>
+                <div class="user">
+                    <a class="bttn-light" href="login.html">Увійти</a>
+                    <a class="bttn" href="registration.html">Реєстрація</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <ul id="nav">
+                    <li>
+                        <a href="index.html" class="active">Головна</a>
+                    </li>
+                    <li>
+                        <a href="login.html" title="Каталог доступний після авторизації">Категорії</a>
+                        <ul>
+                            <li><a href="login.html">Відеокарти</a></li>
+                            <li><a href="login.html">Процесори</a></li>
+                            <li><a href="login.html">Накопичувачі SSD</a></li>
+                            <li><a href="login.html">Материнські плати</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="about.html">Про нас</a>
+                    </li>
+                    <li>
+                        <a href="partnership.html">Партнерство</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="banner">
+                <div class="banner-text">
+                    <p class="label">Можливості починаються тут</p>
+                    <h1>Комп'ютерне обладнання для роботи та ігор</h1>
+                    <p>Відеокарти, процесори та інші комплектуючі від перевірених виробників. Повний каталог доступний після реєстрації</p>
+                    <a class="bttn" href="registration.html">Зареєструватися</a>
+                    <a class="bttn-light" href="about.html">Дізнатися більше</a>
+                </div>
+                
+                <div class="slider">
+                    <div class="slides">
+                        <div class="slide">
+                            <img src="images/man_slider1.jpg" alt="Збір комп'ютера"/>
+                            <div class="slideText">Час перейти на новий рівень</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/details_slider2.png" alt="Комплектуючі"/>
+                            <div class="slideText">Надійність починається з вибору</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/parts_slider3.png" alt="Обладнання"/>
+                            <div class="slideText">Кожен компонент наближає до більшого</div>
+                        </div>
+                        <a class="next" onclick="plusSlide()">&#10095;</a>
+                        <a class="last" onclick="minusSlide()">&#10094;</a>
+                    </div>
+                    <div class="dots">
+                        <span class="dot" onclick="currSlide(1)"></span>
+                        <span class="dot" onclick="currSlide(2)"></span>
+                        <span class="dot" onclick="currSlide(3)"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="benefits">
+                    <div class="benefit">
+                        <b>Безкоштовна доставка</b><span>для замовлень від 2000 грн.</span>
+                    </div>
+                    <div class="benefit">
+                        <b>Повернення 14 днів</b><span>без зайвих проблем</span>
+                    </div>
+                    <div class="benefit">
+                        <b>Гарантія 1 рік</b><span>на все обладнання</span>
+                    </div>
+                    <div class="benefit">
+                        <b>Підтримка</b><span>консультації щодо вибору</span>
+                    </div>
+                </div>
+
+                <div class="section-content">
+                    <h2>Категорії товарів</h2>
+                    <a href="login.html">Увійти, щоб переглянути каталог</a>
+                </div>
+                <div class="categories">
+                    <a class="category" href="login.html">
+                        <img src="images/videocard_main.jpg" alt="Відеокарти"/>
+                        Відеокарти
+                    </a>
+                    <a class="category" href="login.html">
+                        <img src="images/processor_main.jpg" alt="Процесори"/>
+                        Процесори
+                    </a>
+                    <a class="category" href="login.html">
+                        <img src="images/ssd_main.jpg" alt="Накопичувачі SSD"/>
+                        Накопичувачі SSD
+                    </a>
+                    <a class="category" href="login.html">
+                        <img src="images/motherboard_main.jpg" alt="Материнські плати"/>
+                        Материнські плати
+                    </a>
+                </div>
+            
+                <h2>Як отримати доступ до каталогу</h2>
+                <ol class="steps">
+                    <li>Створіть обліковий запис на сторінці реєстрації</li>
+                    <li>Увійдіть, використавши пошту та пароль</li>
+                    <li>Шукайте товари за назвою, фільтруйте за виробником і додавайте їх до кошика</li>
+                </ol>
+
+                <div class="section-content">
+                    <h2>Наші партнери</h2>
+                    <a href="partnership.html">Стати партнером</a>
+                </div>
+
+                <div class="brands">
+                    <span>ASUS</span>
+                    <span>Intel</span>
+                    <span>Palit</span>
+                    <span>AMD</span>
+                    <span>MSI</span>
+                </div>
+            </div>
+
+            <div class="footer">
+                <h4>CompLet</h4>
+                <p>Електронний каталог комп'ютерного обладнання: відеокарти, процесори та інші комплектуючі</p>
+                <div>
+                    <h4>Сайт</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="partnership.html">Партнерство</a></li>
+                        <li><a href="login.html">Авторизація</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li><a href="login.html">Відеокарти</a></li>
+                        <li><a href="login.html">Процесори</a></li>
+                        <li><a href="login.html">Накопичувачі SSD</a></li>
+                        <li><a href="login.html">Материнські плати</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакти</h4>
+                    <p>м. Суми, вул. Харківська, 1<br/>comp.letinfo@gmail.com<br/>Пн-Пт: 9:00-18:00</p>
+                </div>
+
+                <div class="copyright">
+                    Навчальний проект студентки СумДУ, група ІТ-41/1<br/>© 2026 Snahovska
+                </div>
+            </div>
+        </div>
+        <script src="slider.js"></script>
+    </body>
+</html>

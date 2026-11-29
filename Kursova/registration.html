@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>CompLet</title>
+        <link type="text/css" rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="main">
+            <div class="topbar">
+                <span>Безкоштовна доставка від 2000 грн.</span>
+                <span>Гарантія 1 рік</span>
+                <span>Телефон: +380952172112</span>
+            </div>
+
+            <div class="header">
+                <a class="logo" href="index.html">Comp<span>Let</span></a>
+                <div class="user">
+                    <a class="bttn-light" href="login.html">Увійти</a>
+                    <a class="bttn" href="registration.html">Реєстрація</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <ul id="nav">
+                    <li>
+                        <a href="index.html">Головна</a>
+                    </li>
+                    <li>
+                        <a href="login.html" title="Каталог доступний після авторизації">Категорії</a>
+                        <ul>
+                            <li><a href="login.html">Відеокарти</a></li>
+                            <li><a href="login.html">Процесори</a></li>
+                            <li><a href="login.html">Накопичувачі SSD</a></li>
+                            <li><a href="login.html">Материнські плати</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="about.html">Про нас</a>
+                    </li>
+                    <li>
+                        <a href="partnership.html">Партнерство</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <table class="registr-page">
+                    <tr>
+                        <td>
+                            <h1>Вітаємо у CompLet !</h1>
+                            <p class="registr-info">Відкривайте нові можливості для свого ПК разом з нами</p>
+                        </td>
+
+                        <td>
+                            <div class="forms">
+                                <form name="registr" onsubmit="return validate2()" novalidate>
+                                    <table>
+                                        <tr>
+                                            <td><h3>Реєстрація</h3></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label for="registrName">Ваше ім'я:</label>
+                                                <input type="text" id="registrName" placeholder="Наприклад, Дар'я01" name="name" maxlength="20"/>
+                                                <span class="error" id="registrNameErr"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label for="registrEmail">Пошта:</label>
+                                                <input type="email" id="registrEmail" placeholder="dari@gmail.com" name="email"/>
+                                                <span class="error" id="registrEmailErr"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label for="registrPassw">Пароль:</label>
+                                                <input type="password" id="registrPassw" placeholder="Не менше 8 символів" name="password"/>
+                                                <span class="error" id="registrPasswErr"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label for="registrPassw2">Повторіть пароль:</label>
+                                                <input type="password" id="registrPassw2" placeholder="Пароль" name="password2"/>
+                                                <span class="error" id="registrPasswErr2"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <label class="agree">
+                                                    <input type="checkbox" name="agree"/>
+                                                    Погоджуюсь з правилами магазину
+                                                </label>
+                                                <span class="error" id="registrAgreeErr"></span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="buttons">
+                                                <button class="bttn" type="submit">Зареєструватися</button>
+                                                <button class="bttn-light" type="reset">Скасувати</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="switch">Вже є обліковий запис?
+                                                <a href="login.html">Увійти</a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+            </div>
+
+            <div class="footer">
+                <div>
+                    <h4>CompLet</h4>
+                    <p>Електронний каталог комп'ютерного обладнання: відеокарти, процесори та інші комплектуючі</p>
+                </div>
+                <div>
+                    <h4>Сайт</h4>
+                    <ul>
+                        <li><a href="index.html">Головна</a></li>
+                        <li><a href="about.html">Про нас</a></li>
+                        <li><a href="partnership.html">Партнерство</a></li>
+                        <li><a href="login.html">Авторизація</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li><a href="login.html">Відеокарти</a></li>
+                        <li><a href="login.html">Процесори</a></li>
+                        <li><a href="login.html">Накопичувачі SSD</a></li>
+                        <li><a href="login.html">Материнські плати</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакти</h4>
+                    <p>м. Суми, вул. Харківська, 1<br/>comp.letinfo@gmail.com<br/>Пн-Пт: 9:00-18:00</p>
+                </div>
+
+                <div class="copyright">
+                    Навчальний проект студентки СумДУ, група ІТ-41/1<br/>© 2026 Snahovska
+                </div>
+            </div>
+        </div>
+        <script src="validation.js"></script>
+    </body>
+</html>
