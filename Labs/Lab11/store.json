@@ -1,0 +1,122 @@
+[
+     {
+        "id": 1,
+        "name": "Palit GeForce RTX 5060 Ti Dual OC 8GB",
+        "category": "videoCard",
+        "maker": "Palit",
+        "price": 32000,
+        "amount": 5,
+        "image": "images/products/Palit_RTX_5060Ti.jpg",
+        "discount": 15
+    },
+    {
+        "id": 2,
+        "name": "Intel Core™ i5 12400F",
+        "category": "processor",
+        "maker": "Intel",
+        "price": 7078,
+        "amount": 4,
+        "image": "images/products/Intel_i5.jpg",
+        "discount": 10
+    },
+    {
+        "id": 3,
+        "name": "Asus PRIME B550M-A",
+        "category": "motherboard",
+        "maker": "ASUS",
+        "price": 4339,
+        "amount": 8,
+        "image": "images/products/Asus_B550MA.jpg",
+        "discount": 0
+    },
+    {
+        "id": 4,
+        "name": "AMD Ryzen 5 5600X",
+        "category": "processor",
+        "maker": "AMD",
+        "price": 6300,
+        "amount": 8,
+        "image": "images/products/AMD_Ryzen5.jpg",
+        "discount": 0
+    },
+    {
+        "id": 5,
+        "name": "MSI SSD Spatium M560 1TB M.2 2280 NVMe PCIe 5.0",
+        "category": "ssd",
+        "maker": "MSI",
+        "price": 12700,
+        "amount": 5,
+        "image": "images/products/MSI_Spatium_M560.jpg",
+        "discount": 0
+    },
+    {
+        "id": 6,
+        "name": "INTEL Core™ i7 12700K",
+        "category": "processor",
+        "maker": "Intel",
+        "price": 15000,
+        "amount": 2,
+        "image": "images/products/Intel_i7.jpg",
+        "discount": 15
+    },
+    {
+        "id": 7,
+        "name": "ASUS Radeon RX 9060 XT 16Gb DUAL OC",
+        "category": "videoCard",
+        "maker": "ASUS",
+        "price": 44000,
+        "amount": 7,
+        "image": "images/products/Asus_Radeon_RX9060.jpg",
+        "discount": 0
+    },
+    {
+        "id": 8,
+        "name": "Asus TUF GAMING A520M-PLUS II DDR4",
+        "category": "motherboard",
+        "maker": "ASUS",
+        "price": 3600,
+        "amount": 4,
+        "image": "images/products/Asus_TUF_Gaming.jpg",
+        "discount": 10
+    },
+    {
+        "id": 9,
+        "name": "MSI Spatium S270 240GB 2.5 SATAIII 3D TLC",
+        "category": "ssd",
+        "maker": "MSI",
+        "price": 2300,
+        "amount": 2,
+        "image": "images/products/MSI_Spatium_S270.jpg",
+        "discount": 0
+    },
+    {
+        "id": 10,
+        "name": "MSI GeForce RTX3060 12Gb VENTUS 2X OC",
+        "category": "videoCard",
+        "maker": "MSI",
+        "price": 27000,
+        "amount": 3,
+        "image": "images/products/MSI_GF_PTX3060.jpg",
+        "discount": 10
+    },
+    {
+        "id": 11,
+        "name": "MSI SSD G4 M.2 NVME 500GB",
+        "category": "ssd",
+        "maker": "MSI",
+        "price": 5000,
+        "amount": 8,
+        "image": "images/products/MSI_SSD_G4.jpg",
+        "discount": 10
+    },
+    {
+        "id": 12,
+        "name": "MSI Pro B550M-P WiFi6E Socket AM4",
+        "category": "motherboard",
+        "maker": "MSI",
+        "price": 5320,
+        "amount": 7,
+        "image": "images/products/MSI_Pro_B550MP.png",
+        "discount": 0
+    }
+]

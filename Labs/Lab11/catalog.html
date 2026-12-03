@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>CompLet</title>
+        <link type="text/css" rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="main">
+            <div class="topbar">
+                <span>Безкоштовна доставка від 2000 грн</span>
+                <span>Гарантія 1 рік</span>
+                <span>Телефон: +380952172112</span>
+            </div>
+
+            <div class="header">
+                <a class="logo" href="catalog.html">Comp<span>Let</span></a>
+                <form class="search">
+                    <input type="text" name="productName" placeholder="Пошук за назвою товару"/>
+                    <button class="bttn" type="submit">Знайти</button>
+                </form>
+
+                <div class="user">
+                    <span>Користувач</span>
+                    <div class="basket">
+                        <button type="button" class="bttn-light" id="basketLabel">
+                            Кошик
+                            <span id="count">0</span>
+                        </button>
+                        <div class="basket-panel" id="basketPanel">
+                            <h3>Кошик</h3>
+                            <p id="lastAdd"></p>
+                            <ul id="productsAdd"></ul>
+                            <p class="basket-total">
+                                Разом: 
+                                <b id="total">0 ₴</b>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu">
+                <ul id="nav">
+                    <li>
+                        <div class="active">Каталог</div>
+                    </li>
+                    <li>
+                        Про нас
+                    </li>
+                    <li>
+                        Партнерство
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <h1>Каталог товарів</h1>
+                <div class="catalog">
+                    <div class="filters">
+                        <form>
+                            <table>
+                                <tr>
+                                    <td><h3>Фільтри</h3></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="category">Категорія:</label>
+                                        <select id="category" name="category">
+                                            <option value="">Усі</option>
+                                            <option value="videoCard">Відеокарти</option>
+                                            <option value="processor">Процесори</option>
+                                            <option value="ssd">Накопичувачі SSD</option>
+                                            <option value="motherboard">Материнські плати</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="maker">Виробник:</label>
+                                        <select id="maker" name="maker">
+                                            <option value="">Усі</option>
+                                            <option>Intel</option>
+                                            <option>Palit</option>
+                                            <option>AMD</option>
+                                            <option>ASUS</option>
+                                            <option>MSI</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="buttons">
+                                        <button class="bttn" type="submit">Застосувати</button>
+                                        <button class="bttn-light" type="reset">Скасувати</button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </form>
+                    </div>
+
+                    <div class="goods">
+                        <div id="products"></div>
+                        <h2 id="unavailableTitle">Немає в наявності</h2>
+                        <div id="unavailable"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <div>
+                    <h4>CompLet</h4>
+                    <p>Електронний каталог комп'ютерного обладнання: відеокарти, процесори та інші комплектуючі</p>
+                </div>
+                <div>
+                    <h4>Сайт</h4>
+                    <ul>
+                        <li>Головна</li>
+                        <li>Про нас</li>
+                        <li>Партнерство</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Категорії</h4>
+                    <ul>
+                        <li>Усе обладнання</li>
+                        <li>Відеокарти</li>
+                        <li>Процесори</li>
+                        <li>Накопичувачі SSD</li>
+                        <li>Материнські плати</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакти</h4>
+                    <p>м. Суми, вул. Харківська, 1<br/>comp.letinfo@gmail.com<br/>Пн-Пт: 9:00-18:00</p>
+                </div>
+
+                <div class="copyright">
+                    Навчальний проект студентки СумДУ, група ІТ-41/1<br/>© 2026 Snahovska
+                </div>
+            </div>
+        </div>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+        <script src="store.js"></script>
+    </body>
+</html>
