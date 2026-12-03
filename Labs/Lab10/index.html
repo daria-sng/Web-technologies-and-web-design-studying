@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="header">
+            <h1 class="logo">CompLet</h1>
+        </div>
+
+        <div class="content">
+            <aside class="sidebar">
+                <h2>Categories</h2>
+                <ul id="categories" class="categories"></ul>
+                <button id="see" class="bttn">See all products</button>
+            </aside>
+
+            <div class="goods">
+                <h2 id="products-title">All products</h2>
+                <div id="products" class="products"></div>
+            </div>
+        </div>
+
+        <script defer>
+            const categoriesList = document.getElementById("categories");
+            const productsCards = document.getElementById("products");
+            const productsTitle = document.getElementById("products-title");
+
+            const categoriesComplet = ["tablets", "laptops", "smartphones", "mobile-accessories"];
+            async function fetchProducts() {
+                try {
+                    const res = await fetch('https://dummyjson.com/products?limit=0');
+                    const products = await res.json();
+
+                    console.log(products);
+
+                    productsTitle.textContent = "All products";
+                    showProducts(products.products.filter(p => categoriesComplet.includes(p.category)));
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+
+            function fetchProductById(id) {
+                fetch('https://dummyjson.com/products/' + id)
+                    .then(res => res.json())
+                    .then(product =>alert(product.title + "\n\n" + product.description))
+                    .catch(error => console.error(error));
+            }
+
+            function fetchCategories() {
+                fetch('https://dummyjson.com/products/categories')
+                    .then (res => res.json())
+                    .then(categories => {
+                        categories.filter(a => categoriesComplet.includes(a.slug)).forEach(category => {
+                            const li = document.createElement("li");
+                            li.textContent = category.name;
+                            li.addEventListener("click", () => {
+                                fetchProductsByCategory(category);
+                            });
+                            categoriesList.appendChild(li);
+                        });
+                    })
+                    .catch(error => console.error(error));
+            }
+
+            function fetchProductsByCategory(category){
+                fetch('https://dummyjson.com/products/category/' + category.slug)
+                    .then(res => res.json())
+                    .then(data => {
+                        productsTitle.textContent = category.name;
+                        showProducts(data.products);
+                    })
+                    .catch(error =>console.error(error));
+            }
+
+            function showProducts(products){
+                productsCards.innerHTML = "";
+
+                products.forEach (product =>{
+                    const card = document.createElement("div");
+                    card.className = "card";
+                    card.innerHTML = `<img src="${product.thumbnail}" alt="${product.title}"/><h3>${product.title}</h3>`;
+                    card.addEventListener("click", () => fetchProductById(product.id));
+                    productsCards.appendChild(card);
+                });
+            }
+
+            document.getElementById("see").addEventListener("click", fetchProducts);
+            fetchCategories();
+            fetchProducts();
+    </script>
+    </body>
+</html>
