@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title>CompLet</title>
+        <link type="text/css" rel="stylesheet" href="style.css"/>
+    </head>
+    <body>
+        <div class="main">
+            <div class="topbar">
+                <span>Безкоштовна доставка від 2000 грн</span>
+                <span>Гарантія 1 рік</span>
+                <span>Телефон: +380952172112</span>
+            </div>
+
+            <div class="header">
+                <a class="logo" href="admin.html">Comp<span>Let</span></a>
+                <div class="user">
+                    <span>Адміністратор</span>
+                    <a class="bttn" href="index.html">Вийти</a>
+                </div>
+            </div>
+
+            <div class="menu">
+                <ul id="nav">
+                    <li>
+                        <a href="#" id="lk_users" onclick="showTab('users'); return false;">Користувачі</a>
+                    </li>
+                    <li>
+                        <a href="#" id="lk_manage" class="active" onclick="showTab('manage'); return false;">Керування товарами</a>
+                    </li>
+                    <li>
+                        <a href="#" id="lk_catalog" onclick="showTab('catalog'); return false;">Каталог</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <div id="tab_manage">
+                    <h1>Керування товарами</h1>
+                    <div class="admin">
+                        <div class="list-admin">
+                            <h2>Список товарів</h2>
+                            <table id="manageTable"></table>
+                        </div>
+
+                        <form class="form-admin" name="product" action="add_product.php" method="post" onsubmit="return saveProduct()" novalidate>
+                            <input type="hidden" id="edit" value=""/>
+                            <table>
+                                <tr class="center">
+                                    <td><h3 id="formTitle">Додавання товару</h3></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="newName">Назва:</label>
+                                        <input type="text" id="newName" name="newName" placeholder="Назва товару"/>
+                                        <span class="error" id="newNameErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admCategory">Категорія:</label>
+                                        <select id="admCategory" name="admCategory">
+                                            <option value="">Оберіть категорію</option>
+                                            <option value="videoCard">Відеокарти</option>
+                                            <option value="processor">Процесори</option>
+                                            <option value="ssd">Накопичувачі SSD</option>
+                                            <option value="motherboard">Материнські плати</option>
+                                        </select>
+                                        <span class="error" id="admCategoryErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admMaker">Виробник:</label>
+                                        <input type="text" id="admMaker" name="admMaker" placeholder="Intel, AMD ..."/>
+                                        <span class="error" id="admMakerErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admPrice">Ціна, ₴:</label>
+                                        <input type="number" id="admPrice" name="admPrice" min="1"/>
+                                        <span class="error" id="admPriceErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admAmount">Кількість, шт.:</label>
+                                        <input type="number" id="admAmount" name="admAmount" min="0"/>
+                                        <span class="error" id="admAmountErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admDiscount">Знижка, %:</label>
+                                        <input type="number" id="admDiscount" name="admDiscount" min="0" max="100" value="0"/>
+                                        <span class="error" id="admDiscountErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admImage">Зображення (шлях до файлу):</label>
+                                        <input type="text" id="admImage" name="admImage" placeholder="images/products/name.jpg"/>
+                                        <span class="error" id="admImageErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admArticle">Артикул виробника:</label>
+                                        <input type="text" id="admArticle" name="admArticle"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admDescription">Опис:</label>
+                                        <textarea id="admDescription" name="admDescription" rows="5"></textarea>
+                                        <span class="error" id="admDescriptionErr"></span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <label for="admChars">Характеристики (кожна з нового рядка):</label>
+                                        <textarea id="admChars" name="admChars" rows="5" placeholder="Параметр: значення"></textarea>
+                                        <span class="error" id="admCharsErr"></span>
+                                    </td>
+                                </tr>
+                                <tr class="center">
+                                    <td class="result" id="admResult"></td>
+                                </tr>
+                                <tr class="center">
+                                    <td class="buttons">
+                                        <button class="bttn" type="submit" name="submit" id="saveBttn">Додати</button>
+                                        <button class="bttn-light" type="button" onclick="resetForm()">Скасувати</button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </form>
+                   </div>
+                </div>
+
+                <div id="tab_catalog">
+                    <h1>Каталог товарів</h1>
+                    <div class="goods" id="admProducts"></div>
+                </div>
+
+                <div id="tab_users">
+                    <h1>Користувачі</h1>
+                    <table id="usersTable"></table>
+                </div>
+            </div>
+        
+            <div class="footer">
+                <div>
+                    <h4>CompLet</h4>
+                    <p>Електронний каталог комп'ютерного обладнання: відеокарти, процесори та інші комплектуючі</p>
+                </div>
+                <div>
+                    <h4>Сайт</h4>
+                    <ul>
+                        <li><a href="#" onclick="showTab('manage'); return false;">Керування товарами</a></li>
+                        <li><a href="#" onclick="showTab('users'); return false;">Користувачі</a></li>
+                        <li><a href="#" onclick="showTab('catalog'); return false;">Каталог</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Контакти</h4>
+                    <p>м. Суми, вул. Харківська, 1<br/>comp.letinfo@gmail.com<br/>Пн-Пт: 9:00-18:00</p>
+                </div>
+
+                <div class="copyright">
+                    Навчальний проект студентки СумДУ, група ІТ-41/1<br/>© 2026 Snahovska
+                </div>
+            </div>
+        </div>
+        <script src="store.js"></script>
+        <script src="admin.js"></script>
+    </body>
+</html>
